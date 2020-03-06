@@ -13,6 +13,8 @@ accessLogFile: "/dev/stdout"
 accessLogEncoding: 'JSON'
 ```
 
+`istioctl manifest apply --set ...` を使うのが正解なのかもしれない。
+
 Envoy はログを buffering して吐き出すのでちょっと遅れて出てくる。
 
 ## 自動 mTLS の有効化
