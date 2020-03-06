@@ -15,6 +15,26 @@ accessLogEncoding: 'JSON'
 
 `istioctl manifest apply --set ...` を使うのが正解なのかもしれない。
 
+セットアップ時のオプションに追加して apply する
+
+```
+istioctl manifest apply \
+--set profile=default \
+--set gateways.components.egressGateway.enabled=true \
+--set values.global.proxy.accessLogFile="/dev/stdout" \
+--set values.global.proxy.accessLogEncoding="JSON"
+```
+
+`--dry-run` で差分わかるのかな？
+
+```
+istioctl manifest --dry-run apply \
+--set profile=default \
+--set gateways.components.egressGateway.enabled=true \
+--set values.global.proxy.accessLogFile="/dev/stdout" \
+--set values.global.proxy.accessLogEncoding="JSON"
+```
+
 Envoy はログを buffering して吐き出すのでちょっと遅れて出てくる。
 
 ## 自動 mTLS の有効化
