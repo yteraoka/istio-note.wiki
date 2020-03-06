@@ -2,9 +2,7 @@
 
 ## Envoy のアクセスログを有効にする
 
-インストール時に有効にしなかった場合、
-
-`istio-system` namespace に `istio` という ConfigMapg があるのでこれを編集する
+インストール時に有効にしなかった場合、`istio-system` namespace に `istio` という ConfigMapg があるのでこれを編集する
 
 ```
 $ kubectl edit -n istio-system configmap istio
@@ -16,3 +14,16 @@ accessLogEncoding: 'JSON'
 ```
 
 Envoy はログを buffering して吐き出すのでちょっと遅れて出てくる。
+
+## 自動 mTLS の有効化
+
+インストール時に有効にしなかった場合、`istio-system` namespace に `istio` という ConfigMapg があるのでこれを編集する
+
+```
+# If true, automatically configure client side mTLS settings to match the corresponding service's
+# server side mTLS authentication policy, when destination rule for that service does not specify
+# TLS settings.
+enableAutoMtls: true
+```
+
+各 DestinationRule で `spec.trafficPolicy.tls.mode` を `ISTIO_MUTUAL` にする
