@@ -1,5 +1,11 @@
 後で整理するための雑なメモ
 
+## namespace 単位で istio の injection を有効にする
+
+```
+kubectl label namespace NAMESPACE istio-injection=enabled
+```
+
 ## Envoy のアクセスログを有効にする
 
 インストール時に有効にしなかった場合、`istio-system` namespace に `istio` という ConfigMapg があるのでこれを編集する
