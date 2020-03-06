@@ -29,3 +29,8 @@ enableAutoMtls: true
 ```
 
 各 DestinationRule で `spec.trafficPolicy.tls.mode` を `ISTIO_MUTUAL` にする
+
+## ServiceEntry
+
+www.google.com のような沢山 IP アドレスがあって、毎回別の IP アドレスが返ってくるようなサービスの場合はうまく行かない。
+
